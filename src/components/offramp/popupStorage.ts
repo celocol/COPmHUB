@@ -1,18 +1,8 @@
-const KEY = "offramp_popup_seen_v1";
-
-/** Browser storage can be blocked; the pop-up then simply is not remembered. */
+/** Always show the popup; it is never marked as seen. */
 export function offrampPopupSeen(): boolean {
-  try {
-    return window.localStorage.getItem(KEY) === "1";
-  } catch {
-    return false;
-  }
+  return false;
 }
 
 export function markOfframpPopupSeen(): void {
-  try {
-    window.localStorage.setItem(KEY, "1");
-  } catch {
-    // Nothing to do: the pop-up may show again on the next visit.
-  }
+  // No-op: popup always shows on every visit.
 }
