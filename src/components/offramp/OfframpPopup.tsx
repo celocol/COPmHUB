@@ -9,7 +9,7 @@ import {
   offrampPopupSeen,
 } from "@/components/offramp/popupStorage";
 
-/** Shown once per browser. Dismissing it, or following it, ends it for good. */
+/** Shown on every visit, a moment after the page loads. */
 export function OfframpPopup() {
   const [open, setOpen] = useState(false);
   const cta = useRef<HTMLAnchorElement>(null);
